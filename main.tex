@@ -1,0 +1,729 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage[margin=1.15in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.6em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathcal M}
+\newcommand{\Wt}{\mathsf W}
+\newcommand{\Wp}{\mathsf W'}
+\newcommand{\Zt}{\mathsf Z}
+
+\title[Common suborders of two random two-dimensional orders]{Common suborders and common antichains of two random two-dimensional orders}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
+Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with
+Axia (BRAG Research Partnership). \textit{E-mail}: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+\date{29 December 2026}
+\subjclass[2020]{Primary 60C05; Secondary 06A07, 05A05}
+\keywords{Random two-dimensional order, common suborder, antichain, modular decomposition, first moment method}
+
+\makeatletter
+\def\@settitle{\begin{center}\baselineskip17\p@\relax\bfseries\Large\@title\end{center}}
+\def\section{\@startsection{section}{1}\z@{.7\linespacing\@plus\linespacing}{.5\linespacing}{\normalfont\large\bfseries\centering}}
+\makeatother
+\begin{document}
+
+\begin{abstract}
+Take two independent random two-dimensional partial orders on $n$ labelled elements. Let $X_n$ be the size of a
+largest set on which they coincide, and $Z_n$ the size of a largest set that is an antichain in both. Aldous and
+Brightwell conjectured that $n^{-1/3}X_n$ converges to a constant. We prove that
+$\EE X_n-\EE Z_n=o(n^{1/3})$. Hence $n^{-1/3}\EE X_n$ converges if and only if $n^{-1/3}\EE Z_n$ does, with the
+same limit. With the bounds for antichains of a recent preprint, which rest on finite computations, this gives
+$1.66\,n^{1/3}\le X_n\le(2.59+o(1))\,n^{1/3}$ with probability tending to one. The existence of the limit and its value remain open.
+\end{abstract}
+
+\maketitle
+\markboth{COMMON SUBORDERS AND ANTICHAINS OF TWO RANDOM ORDERS}{COMMON SUBORDERS AND ANTICHAINS OF TWO RANDOM ORDERS}
+
+\section{Introduction}
+
+\subsection{The question}
+Let $z_i=(x_i,y_i,x_i',y_i')$, $1\le i\le n$, be independent uniform points of $[0,1]^4$. Define two partial orders
+on $[n]=\{1,\dots,n\}$: $i\prec_1j$ if $x_i<x_j$ and $y_i<y_j$, and $i\prec_2j$ if $x_i'<x_j'$ and $y_i'<y_j'$.
+These are two independent random two-dimensional orders in the sense of Winkler~\cite{Winkler}. Let
+\begin{align*}
+ X_n&=\max\{|A|:A\subseteq[n],\ \prec_1\text{ and }\prec_2\text{ coincide on }A\},\\
+ Z_n&=\max\{|A|:A\subseteq[n],\ A\text{ is an antichain in }\prec_1\text{ and in }\prec_2\}.
+\end{align*}
+On a common antichain both orders are empty, so $Z_n\le X_n$.
+
+Aldous~\cite[Example 4]{Aldous} considers $X_n$ as an instance of the largest common substructure of two random
+combinatorial structures. He gives two constructions of sets of size of order $n^{1/3}$, mentions that an upper
+bound of the same order follows from the first moment method (a remark that he credits to Brightwell), and
+conjectures that $\EE X_n\sim c\,n^{1/3}$. Aldous and Brightwell~\cite[Conjecture 1]{AB} conjecture in addition that
+$n^{-1/3}X_n$ converges in probability to the constant. They outline proofs of
+\[
+ 0.728\le\liminf_{n\to\infty}n^{-1/3}\,\EE X_n\le\limsup_{n\to\infty}n^{-1/3}\,\EE X_n\le 3.85,
+\]
+and they write that they know no argument which proves that the limit exists, and have no conjecture for its value.
+Their Subproblem 3 asks for the size of $Z_n$. Later Aldous~\cite[Section 4.1]{AldousTrees} repeated that the order
+$n^{1/3}$ of $X_n$ is not hard to show, and wrote that this model of random partial orders had not been studied
+more carefully.
+
+Their upper bound rests on an estimate for the probability $p(m)$ that two independent random two-dimensional
+orders on $[m]$ are equal: $p(m)\le(m+1)3^m/(m!)^2$ \cite[Proposition 5]{AB}. In~\cite[Theorem 1.1]{Coin} the
+factor $3^m$ was replaced by a subexponential one, also by way of modular decomposition. In the preprint~\cite{CA} it is proved that with probability tending to one
+\[
+ 1.66\,n^{1/3}\le Z_n\le 2.59\,n^{1/3},\qquad X_n\le 2.669\,n^{1/3},
+\]
+where the constants $1.66$ and $2.59$ rest on finite computations described there. The paper~\cite{CA} asks
+whether $X_n$ is larger than $Z_n$ by a constant factor.
+
+For two random total orders, the quantity that corresponds to $X_n$ is the length of the longest increasing
+subsequence of a random permutation \cite[Example 2]{Aldous}. Related largest substructures of random ordered
+matchings are studied by Dudek, Grytczuk, Przyby{\l}o and Ruci\'nski~\cite{DGPR}, who find their order of
+magnitude for several sets of patterns.
+
+\subsection{Result}
+We prove that, to first order, a largest set of coincidence is no larger than a largest common antichain.
+\begin{theorem}\label{thm:main}
+$\EE X_n-\EE Z_n=o(n^{1/3})$. More precisely, let $\mu_n$ be a median of $Z_n$. For every
+$\eps\in(0,\frac12]$ and all $n$ that are large in terms of $\eps$,
+\[
+ \PP\Bigl(X_n>\max\Bigl\{\eps n^{1/3},\ \frac{\mu_n+n^{1/6}\log n}{1-\eps}\Bigr\}\Bigr)\le n^{-6}.
+\]
+\end{theorem}
+
+In words: two orders can coincide on sets that are far from being antichains, but typically a largest set of
+coincidence is larger than a largest common antichain by only $o(n^{1/3})$ elements.
+
+\begin{corollary}\label{cor:main}
+\leavevmode
+\begin{enumerate}
+\item[(a)] $n^{-1/3}(X_n-Z_n)\to0$ in $L^1$. In particular $n^{-1/3}\,\EE X_n$ and $n^{-1/3}\,\EE Z_n$ have the
+same lower limit and the same upper limit.
+\item[(b)] The following are equivalent, and the limits are then equal: $n^{-1/3}\,\EE X_n$ converges;
+$n^{-1/3}\,\EE Z_n$ converges; $n^{-1/3}X_n$ converges in probability to a constant; $n^{-1/3}Z_n$ converges in
+probability to a constant.
+\item[(c)] By the bounds for $Z_n$ in~\cite[Theorems 1 and 3]{CA}, $1.66\le\liminf n^{-1/3}\,\EE X_n$ and $\limsup n^{-1/3}\,\EE X_n\le2.59$. Moreover
+$\PP\bigl(1.66\,n^{1/3}\le X_n\le(2.59+\eta)\,n^{1/3}\bigr)\to1$ for every $\eta>0$.
+\end{enumerate}
+\end{corollary}
+
+Corollary~\ref{cor:main} answers the question of~\cite{CA} quoted above in the negative, and lowers the upper bound $2.669$
+for $X_n$ to $2.59$. The conjecture of Aldous and Brightwell for $X_n$ and the question whether
+$n^{-1/3}\,\EE Z_n$ converges are one problem. That problem remains open: we do not prove that the limit exists,
+and we do not find its value. The constants in the proof grow so fast as $\eps\to0$ that it gives no useful rate
+of convergence in Theorem~\ref{thm:main}.
+
+\subsection{Idea of the proof}
+There are three simple ways for two elements to be treated in the same way by the four coordinates, and each gives
+a family of sets on which the orders coincide; common antichains are one of the three families. A general set of
+coincidence mixes them. By Gallai's theory of modular decomposition such a set has a tree of blocks, where a block
+is a set that is an interval in each of the four coordinates, and the type can change from a block to a block
+inside it (Section~\ref{sec:structure}). A change of type inside a box of $[0,1]^4$ can be undone by a
+measure-preserving map of the box. So a set with a bounded number of blocks becomes a common antichain in a
+configuration with the same law as the original one, and only polynomially many such maps are needed
+(Section~\ref{sec:maps}). The concentration of $Z_n$ then bounds the size of such sets. Sets that need many blocks
+are handled by a first moment count: after deleting a small fraction of their points, a bounded number of blocks
+is enough (Section~\ref{sec:count}).
+
+\section{Notation and tools}
+
+\subsection{Quadruples of orders}
+A quadruple $(L_1,L_2,L_3,L_4)$ of linear orders on a finite set $A$ is \emph{coincident} if
+$L_1\cap L_2=L_3\cap L_4$, that is, if the two partial orders that it defines are equal. Let $G(m)$ be the number
+of coincident quadruples on a set of $m$ elements and $a_m=G(m)/m!$, so that $p(m)=G(m)/(m!)^4=a_m/(m!)^3$. By
+\cite[Proposition 5]{AB},
+\begin{equation}\label{eq:B}
+ a_m\le(m+1)\,3^m\,m!\le 6^m\,m!\qquad(m\ge1).
+\end{equation}
+Let $L_1,\dots,L_4$ be the orders of $[n]$ by the coordinates $x,y,x',y'$ (almost surely no two points have a
+coordinate in common). We call $A\subseteq[n]$ \emph{coincident} if the restriction of $(L_1,\dots,L_4)$ to $A$
+is coincident, which means that $\prec_1$ and $\prec_2$ coincide on $A$. So $X_n$ is the size of a largest
+coincident set.
+
+For $|A|=m$ the restriction of $(L_1,\dots,L_4)$ to $A$ is uniform on all $(m!)^4$ quadruples. Hence, for a
+property of a quadruple on $A$ together with a family $F$ of subsets of $A$ that does not depend on the names of
+the elements,
+\begin{equation}\label{eq:transfer}
+ \EE\,\#\{(A,F):|A|=m,\ \text{the property holds}\}
+ =\binom nm\,\frac{\#\{\text{such pairs (quadruple, $F$) on $[m]$}\}}{(m!)^4}.
+\end{equation}
+In particular, by \eqref{eq:B},
+\begin{equation}\label{eq:first}
+ \PP(X_n\ge m)\le\binom nm p(m)\le\Bigl(\frac{6e^3n}{m^3}\Bigr)^m .
+\end{equation}
+We put $N_m=\binom nm(m!)^{-2}$. Then $N_m\le n^m(m!)^{-3}\le(e^3n/m^3)^m$, and therefore, for $0<\delta\le1$,
+\begin{equation}\label{eq:N}
+ N_m\le(e/\delta)^{3m}\qquad\text{if }m\ge\delta n^{1/3}.
+\end{equation}
+
+\subsection{Types}
+For $i\ne j$ the \emph{pattern} of the pair is the vector of signs of the differences
+$(x_j-x_i,\,y_j-y_i,\,x'_j-x'_i,\,y'_j-y'_i)$, taken up to a common sign; we write it $(s_1,s_2,s_3,s_4)$. The
+orders $\prec_1$ and $\prec_2$ agree on $\{i,j\}$ exactly if the pattern is $(+,+,+,+)$ (comparable in the same
+way in both) or $(+,-,+,-)$ or $(+,-,-,+)$ (incomparable in both). We use three \emph{types}. A pattern is
+\emph{allowed} by the type
+\[
+ \Wt\ \text{if } s_1=s_3,\ s_2=s_4;\qquad \Wp\ \text{if } s_1=s_4,\ s_2=s_3;\qquad
+ \Zt\ \text{if } s_2=-s_1,\ s_4=-s_3.
+\]
+Each type allows two of the three patterns (Figure~\ref{fig:patterns}). A set \emph{is of type $T$} if the patterns of
+all its pairs are allowed by $T$. Sets of type $\Zt$ are the common antichains, so $Z_n$ is the size of a largest set
+of type $\Zt$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+\foreach \X/\ux/\uy/\vx/\vy/\pat/\ty in {
+ 0/0.68/0.68/0.68/0.68/{(+,+,+,+)}/{\Wt,\ \Wp},
+ 3.6/0.68/0.32/0.68/0.32/{(+,-,+,-)}/{\Wt,\ \Zt},
+ 7.2/0.68/0.32/0.32/0.68/{(+,-,-,+)}/{\Wp,\ \Zt}}{
+ \begin{scope}[xshift=\X cm]
+  \draw (0,0) rectangle (1,1);
+  \draw (1.3,0) rectangle (2.3,1);
+  \pgfmathsetmacro{\ix}{1-\ux}
+  \pgfmathsetmacro{\iy}{1-\uy}
+  \pgfmathsetmacro{\kx}{1-\vx}
+  \pgfmathsetmacro{\ky}{1-\vy}
+  \fill (\ix,\iy) circle (1.6pt) node[font=\scriptsize,below] {$i$};
+  \fill (\ux,\uy) circle (1.6pt) node[font=\scriptsize,above] {$j$};
+  \fill (1.3+\kx,\ky) circle (1.6pt) node[font=\scriptsize,below] {$i$};
+  \fill (1.3+\vx,\vy) circle (1.6pt) node[font=\scriptsize,above] {$j$};
+  \node[font=\scriptsize] at (0.5,-0.25) {$(x,y)$};
+  \node[font=\scriptsize] at (1.8,-0.25) {$(x',y')$};
+  \node[font=\small] at (1.15,1.3) {$\pat$};
+  \node[font=\small] at (1.15,-0.65) {allowed by $\ty$};
+ \end{scope}}
+\end{tikzpicture}
+\caption{The three patterns of a pair $i,j$ on which the two orders agree, each shown by the two points of the pair
+in the plane of $\prec_1$ (left) and in the plane of $\prec_2$ (right).}\label{fig:patterns}
+\end{figure}
+
+\subsection{Blocks}
+Let $(L_1,\dots,L_4)$ be coincident on $A$. A \emph{block} is a set $M\subseteq A$ with $|M|\ge2$ that is an
+interval in each of the four orders; it is \emph{proper} if $M\ne A$. If $M$ is a block, then the restriction of
+the quadruple to $M$ is coincident, and so is the restriction to the set formed by $A\setminus M$ and one element
+of $M$. A block of the restriction to a block $M$ is a block of $A$. A \emph{scheme} for $A$, where $|A|\ge2$, is
+a family $\NN$ of blocks with $A\in\NN$, any two of which are nested or disjoint, together with a map $f$ from
+$\NN$ to the set of types, such that for all $i\ne j$ in $A$ the pattern of $(i,j)$ is allowed by $f(M(i,j))$;
+here $M(i,j)$ is the smallest member of $\NN$ that contains $i$ and $j$. A family of this kind on $m$ elements
+has at most $m-1$ members.
+
+\subsection{Two facts on graphs}
+A \emph{module} of a graph is a set $M$ of vertices such that every vertex outside $M$ is adjacent to all of $M$
+or to none of it. A graph and its complement have the same modules. A graph is \emph{prime} if its only modules
+are the empty set, the single vertices and the whole vertex set. A module is \emph{strong} if every other module
+is disjoint from it, contains it, or is contained in it.
+
+Let $H$ be a graph on a set $A$ with $|A|\ge2$ such that $H$ and its complement are connected. By the modular
+decomposition theorem (due to Gallai~\cite{Gallai}; see \cite[Theorem 2]{HP}) the maximal strong modules
+$M_1,\dots,M_q$ different from $A$ partition $A$, and the graph induced by $H$ on a set that has one vertex in
+each part is prime. A union of parts is a module of $H$ if and only if the corresponding vertices form a module of
+this prime graph \cite[Lemma 3]{HP}. It follows that \emph{a module $N$ of $H$ that contains some $M_a$ and is
+larger than $M_a$ is equal to $A$}: as $M_a$ is strong and so are the other parts, $N$ is a union of at least two
+parts, and their indices form a module of a prime graph.
+
+The second fact is Gallai's theorem that \emph{a prime graph has at most two transitive orientations, and if it has
+two, each is the reverse of the other} (Gallai~\cite{Gallai}; the statement in this form, with a short proof, is
+\cite[Theorem 1.1]{BMV}).
+
+\subsection{Concentration}
+Let $\mu_n$ be a median of $Z_n$. By \cite[Proposition 5]{CA}, which is an application of Talagrand's
+inequality~\cite[Theorem 4.1.1]{Talagrand} in the form of~\cite[Theorem 2.29]{JLR},
+\begin{equation}\label{eq:conc}
+ \PP(|Z_n-\mu_n|\ge t)\le4\exp\Bigl(-\frac{t^2}{4(\mu_n+t)}\Bigr)\qquad(t\ge0).
+\end{equation}
+
+\section{The structure of a coincident set}\label{sec:structure}
+
+The lemma is a form of Gallai's description of transitive orientations through modular
+decomposition~\cite{Gallai}, and the fact that the strong modules of a two-dimensional order are intervals in both of
+its linear orders is used already in~\cite[Section~3]{Coin}. We give a proof in the form used below.
+
+\begin{lemma}\label{lem:structure}
+Let $(L_1,\dots,L_4)$ be coincident on $A$ with $|A|\ge2$. Then $A$ is the disjoint union of $k\ge2$ parts, each a
+single element or a block, and there is a type that allows the patterns of all pairs of elements from different
+parts. Consequently $A$ has a scheme.
+\end{lemma}
+
+\begin{proof}
+The second statement follows from the first: apply the first statement again to the restriction to every part with
+at least two elements, and continue. Let $\NN$ consist of $A$ and of all parts with at least two elements that
+arise, and let $f(M)$ be the type obtained for $M$. For $i\ne j$ the smallest member that contains both is the one
+in which they fall into different parts.
+
+To prove the first statement, let $P=L_1\cap L_2=L_3\cap L_4$, and write $i<_kj$ if $i$ comes before $j$ in $L_k$.
+Let $G$ be the comparability graph of $P$ and $H$ its complement. If $i,j$ are incomparable in $P$, then exactly
+one of $i<_1j$ and $i<_2j$ holds, and the same is true for $L_3,L_4$.
+
+We first show: \emph{if $S$ is connected in $G$ and $c\notin S$ is incomparable to all elements of $S$, then in
+$L_1$ the element $c$ comes before all of $S$ or after all of $S$}; the same then holds in $L_2$, and, since also
+$P=L_3\cap L_4$, in $L_3$ and $L_4$. Let $a,b\in S$ with $a<b$ in $P$. If $a<_1c<_1b$, then $c<_2a$ because $c$
+is incomparable to $a$, and $b<_2c$ because $c$ is incomparable to $b$. So $b<_2a$, which contradicts $a<b$. The
+case $b<_1c<_1a$ cannot occur since $a<_1b$. Hence $c$ is on the same side of $a$ and $b$ in $L_1$, and by
+connectedness on the same side of all of $S$.
+
+\emph{Case 1: $G$ is not connected.} Take as parts the components of $G$. By the statement just proved, each
+component is an interval in each of the four orders. Elements of different parts are incomparable in $P$, so
+their patterns are allowed by $\Zt$.
+
+\emph{Case 2: $H$ is not connected.} Take as parts the components $D_1,\dots,D_k$ of $H$. Elements of different
+parts are comparable in $P$. Let $u\in D_a$, and let $v,v'\in D_b$ be incomparable, $b\ne a$. If $u<v$, then
+$u<v'$, since $v'<u$ would give $v'<v$. By connectedness of $D_b$ in $H$, the element $u$ is below all of $D_b$ or
+above all of $D_b$. The same holds with the two parts exchanged. If $u<D_b<u''$ with $u,u''\in D_a$, then an
+element of $D_b$ would be neither below nor above all of $D_a$. Hence $D_a<D_b$ or $D_b<D_a$. So each part is an
+interval in every linear extension of $P$, in particular in $L_1,\dots,L_4$. A comparable pair has pattern
+$(+,+,+,+)$, which is allowed by $\Wt$.
+
+\emph{Case 3: $G$ and $H$ are connected.} Take as parts the maximal strong modules $M_1,\dots,M_q$ of $H$
+different from $A$, and choose $v_a\in M_a$. Let $V=\{v_1,\dots,v_q\}$. The graph $H[V]$ induced by $H$ on $V$ is
+prime, hence so is its complement $G[V]$, and both are connected, because $H$ and $G$ are.
+
+(i) \emph{For $a\ne b$ either all elements of $M_a$ are incomparable to all elements of $M_b$, or $M_a<M_b$, or
+$M_b<M_a$.} If $v_a,v_b$ are not adjacent in $G$, then no element of $M_a$ is adjacent to an element of $M_b$,
+since both sets are modules of $G$. Now replace $v_a$ by another element $v_a^*\in M_a$, and let $V^*$ be the new
+set. The map $V\to V^*$ that sends $v_a$ to $v_a^*$ and fixes the rest is an isomorphism from $G[V]$ to $G[V^*]$.
+So the order $P$ on $V^*$, read on $V$ through this map, is a transitive orientation of $G[V]$. By Gallai's theorem
+it agrees with $P$ on $V$ or is its reverse. Some edge of $G[V]$ does not contain $v_a$.
+Otherwise every edge would contain $v_a$, and as $G[V]$ is connected, $v_a$ would be adjacent in $G[V]$ to all other
+vertices. It would then be an isolated vertex of $H[V]$, which is connected. On an edge that does not contain $v_a$
+the two orientations agree. Hence they agree everywhere, and $v_a^*$ is related to each $v_b$ as $v_a$ is. Changing the
+representatives one at a time gives (i).
+
+(ii) \emph{Each part $M=M_a$ is an interval in each of the four orders.} Suppose that $u<_1c<_1w$ with $u,w\in M$
+and $c\notin M$. By (i) the element $c$ is below all of $M$, above all of $M$, or incomparable to all of $M$. The
+first is impossible since $u<_1c$, and the second since $c<_1w$. So $c$ is incomparable to $u$ and to $w$, and
+hence $w<_2c<_2u$. Let $C$ be the set of all $c\notin M$ for which there are such $u,w\in M$, and let
+$N=M\cup C$. We show that $N$ is a module of $G$. Let $d\notin N$. If $d<M$, then for $c\in C$, with $u,w$ as
+above, $d<_1u<_1c$ and $d<_2w<_2c$, so $d<c$. If $d>M$, then $d>_1w>_1c$ and $d>_2u>_2c$, so $d>c$. If $d$ is
+incomparable to all of $M$, then, as $d\notin C$, in $L_1$ it comes before all of $M$ or after all of $M$. In the
+first case it comes after all of $M$ in $L_2$; then $d<_1u<_1c$ and $d>_2u>_2c$, so $d$ is incomparable to $c$.
+In the second case $d>_1w>_1c$ and $d<_2w<_2c$, with the same conclusion. So $N$ is a module of $G$, hence of $H$.
+If $C$ is not empty, then $N$ is larger than $M$, so $N=A$. Then every element outside $M$ lies in $C$ and is
+incomparable to all of $M$, and $G$ is not connected, a contradiction. Hence $C$ is empty, and $M$ is an interval
+in $L_1$. Exchanging $L_1$ and $L_2$ gives the claim for $L_2$, and using $P=L_3\cap L_4$ gives it for $L_3$ and
+$L_4$.
+
+(iii) \emph{Patterns.} The pairs $(i,j)$ with $i,j$ incomparable and $i<_1j$ form a transitive orientation $O$ of
+$H$, since $O$ is the intersection of $L_1$ with the reverse of $L_2$. In the same way $L_3$ gives a transitive
+orientation $O'$ of $H$. By Gallai's theorem, $O'$ agrees with $O$ on $V$ or is its reverse there. By (ii), for
+$u\in M_a$ and $v\in M_b$ with $a\ne b$ we have $u<_1v$ if and only if $v_a<_1v_b$, and the same for $L_3$. So in
+the first case every incomparable pair from different parts has $s_1=s_3$; as it also has $s_2=-s_1$ and
+$s_4=-s_3$, it has $s_2=s_4$. Comparable pairs have pattern $(+,+,+,+)$. Hence $\Wt$ allows all pairs from
+different parts. In the second case incomparable pairs have $s_3=-s_1=s_2$ and $s_4=-s_3=s_1$, and $\Wp$ allows
+all pairs from different parts.
+\end{proof}
+
+\section{Sets that need many blocks}\label{sec:count}
+
+\subsection{Two counts}
+
+\begin{lemma}\label{lem:counts}
+\leavevmode
+\begin{enumerate}
+\item[(a)] The number of pairs formed by a coincident quadruple on $[m]$ and an ordered $J$-tuple of pairwise
+disjoint proper blocks of sizes $l_1,\dots,l_J$ is at most
+\[
+ \frac{m!\;m'!\,a_{m'}\prod_{i=1}^Ja_{l_i}}{(m-S)!},\qquad\text{where }S=\sum_il_i,\quad m'=m-S+J.
+\]
+\item[(b)] The number of pairs formed by a coincident quadruple on $[m]$ and a chain of blocks
+$[m]=M_0\supsetneq M_1\supsetneq\dots\supsetneq M_J$ with $|M_{i-1}|-|M_i|=d_i$ and $|M_J|=m_J$ is at most
+\[
+ m!\;a_{m_J}\prod_{i=1}^J(d_i+1)\,a_{d_i+1}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The label sets of the blocks can be chosen in $m!/((m-S)!\prod l_i!)$ ways. The quadruple is determined by
+its restriction to the $m'$ elements formed by the $m-S$ elements outside the blocks and one element of each
+block, and by its restrictions to the blocks, because each block is an interval in each order. All these
+restrictions are coincident. So the number is at most
+$\frac{m!}{(m-S)!\prod l_i!}\,G(m')\prod_iG(l_i)$, which is the bound.
+
+(b) The label sets of the chain can be chosen in $m!/(m_J!\prod d_i!)$ ways. The set $M_i$ is a block of
+$M_{i-1}$. So the restriction to $M_{i-1}$ is determined by its restriction to the set formed by the $d_i$
+elements of $M_{i-1}\setminus M_i$ and one element of $M_i$, and by the restriction to $M_i$. So the number is at
+most $\frac{m!}{m_J!\prod d_i!}\,G(m_J)\prod_iG(d_i+1)$, which is the bound.
+\end{proof}
+
+\subsection{Small disjoint blocks}
+For $0<\delta\le1$ put $\Lambda=4+3\log(1/\delta)+\log6$.
+
+\begin{lemma}\label{lem:disjoint}
+Let $0<\delta\le1$, $0<\eps_1\le\frac12$, $\theta=\Lambda/\eps_1$ and $R=\lceil8e^\theta\rceil$. There are $B$ and
+$m_1$, depending only on $\delta$ and $\eps_1$, such that for all $m\ge m_1$ with $m\ge\delta n^{1/3}$ the
+expected number of pairs $(A,F)$ of the following kind is at most $Be^{-m}$: $A$ is a coincident set with
+$|A|=m$, and $F$ is a set of pairwise disjoint proper blocks of $A$, each of size at most $m/R$, whose total size
+lies in $[\eps_1m,\frac34m]$.
+\end{lemma}
+\begin{proof}
+A set of $J$ blocks corresponds to $J!$ ordered $J$-tuples. By \eqref{eq:transfer} and
+Lemma~\ref{lem:counts}(a) the expectation is at most $N_m\sum T$, where
+\[
+ T=\frac{m'!\,a_{m'}\prod_ia_{l_i}}{J!\,(m-S)!\,m!},
+\]
+and the sum is over $J\ge1$ and $l_1,\dots,l_J$ with $2\le l_i\le m/R$ and $\eps_1m\le S\le\frac34m$. Since
+$m'+S=m+J$, \eqref{eq:B} gives $a_{m'}\prod a_{l_i}\le6^{m+J}\,m'!\prod l_i!$. Also $m'\le m$, so
+$m'!/(m-S)!\le m^J$. And $m!/m'!$ is a product of $S-J=\sum(l_i-1)$ factors, each larger than
+$m'\ge m-S\ge m/4$. Hence
+\[
+ T\le\frac{6^m}{J!}\prod_{i=1}^J\Bigl(6m\,l_i!\,(4/m)^{l_i-1}\Bigr).
+\]
+Multiply by $e^{\theta(S-\eps_1m)}\ge1$ and drop the restriction on $S$. Since $\theta\eps_1=\Lambda$, we get
+\[
+ \sum T\le e^{-\Lambda m}\,6^m\exp\Bigl(\sum_{2\le l\le m/R}q_l\Bigr),\qquad q_l=6m\,e^{\theta l}\,l!\,(4/m)^{l-1}.
+\]
+Here $q_2=48e^{2\theta}$. For $l\ge3$ we use $l!\le l\,(l-1)^{l-1}$ and obtain $q_l\le6e^\theta m\,l\,u^{l-1}$ with
+$u=4e^\theta(l-1)/m\le4e^\theta/R\le\frac12$. If $3\le l\le m^{1/3}+1$, then $u\le4e^\theta m^{-2/3}$, so
+$m\,l\,u^{l-1}\le m\,l\,u^2\,2^{3-l}\le16e^{2\theta}m^{-1/3}\,l\,2^{3-l}$; here
+$\sum_{l\ge3}l\,2^{3-l}=8$. If $l>m^{1/3}+1$, then $m\,l\,u^{l-1}\le m^2\,2^{-m^{1/3}}$, and there are at most
+$m$ such $l$. Therefore
+\[
+ \sum_{3\le l\le m/R}q_l\le6e^\theta\bigl(128\,e^{2\theta}m^{-1/3}+m^3\,2^{-m^{1/3}}\bigr)\le1
+ \qquad(m\ge m_1).
+\]
+By \eqref{eq:N} the expectation is at most
+$(e/\delta)^{3m}e^{-\Lambda m}6^m\,e^{48e^{2\theta}+1}=Be^{-m}$ with $B=e^{48e^{2\theta}+1}$.
+\end{proof}
+
+\subsection{Small shells around large blocks}
+For a chain as in Lemma~\ref{lem:counts}(b) we call $M_{i-1}\setminus M_i$ a \emph{shell}; its size is $d_i$.
+
+\begin{lemma}\label{lem:shells}
+Let $0<\delta\le1$, $R\ge1$, $\eps_2>0$, $\theta_2=\Lambda/\eps_2$, $R'=\lceil4e^{\theta_2}\rceil$ and
+$\tau=m/(RR')$. There is $m_2$, depending only on $\delta$, $R$ and $\eps_2$, such that for all $m\ge m_2$ with
+$m\ge\delta n^{1/3}$ the expected number of pairs of the following kind is at most $2e^{-m}$: a coincident set $A$
+with $|A|=m$, and a chain $A=M_0\supsetneq M_1\supsetneq\dots\supsetneq M_J$, $J\ge1$, of blocks of $A$ with
+$|M_J|\ge m/R$, such that the sizes $d_i$ that are at most $\tau$ add up to at least $\eps_2m$.
+\end{lemma}
+\begin{proof}
+Put $w(d)=e^{\theta_2}$ for $d\le\tau$ and $w(d)=1$ for $d>\tau$. For integers $j\in[m/R,m]$ let
+\[
+ h(j)=\sum a_{j_J}\prod_{i=1}^J(d_i+1)\,a_{d_i+1}\,w(d_i)^{d_i},
+\]
+where the sum is over all sequences $j=j_0>j_1>\dots>j_J\ge m/R$ with $J\ge0$, and $d_i=j_{i-1}-j_i$. Splitting
+off the first step gives
+\[
+ h(j)=a_j+\sum_{1\le d\le j-m/R}(d+1)\,a_{d+1}\,w(d)^d\,h(j-d).
+\]
+On the chains that are counted the product of the weights $w(d_i)^{d_i}$ is at least
+$e^{\theta_2\eps_2m}=e^{\Lambda m}$. So by \eqref{eq:transfer} and Lemma~\ref{lem:counts}(b) the expectation is at
+most $N_m\,e^{-\Lambda m}\,h(m)/m!$.
+
+We claim that $h(j)\le2\cdot6^j j!$ for all integers $j\in[m/R,m]$ if $m$ is large. We use induction on $j$; for
+the smallest $j$ the sum is empty. By \eqref{eq:B}, the induction hypothesis and the identity
+$(d+1)!\,(j-d)!/j!=(d+1)/\binom jd$,
+\[
+ h(j)\le6^j j!\,\Bigl(1+12\sum_{1\le d\le j-m/R}\frac{(d+1)^2\,w(d)^d}{\binom jd}\Bigr).
+\]
+So it suffices that the last sum is at most $1/12$. Consider first $d\le\tau$. Then $d\le j/R'$, and
+$\binom jd\ge(j/d)^d$, so the term is at most $(d+1)^2(e^{\theta_2}d/j)^d$, where $e^{\theta_2}d/j\le\frac14$. For
+$d\le\sqrt j$ one of the $d$ factors is at most $e^{\theta_2}j^{-1/2}$, so the term is at most
+$e^{\theta_2}j^{-1/2}(d+1)^2 4^{1-d}$; since $\sum_{d\ge1}(d+1)^24^{1-d}<8$, these terms add up to at most
+$8e^{\theta_2}j^{-1/2}$. For $\sqrt j<d\le\tau$ the term is at most $(d+1)^24^{-\sqrt j}$, and there are at most $j$
+such $d$. Consider now $d>\tau$, and let $m$ be so large that $\tau\ge1$. Then $d\ge\lceil\tau\rceil$ and
+$j-d\ge m/R=R'\tau\ge\lceil\tau\rceil$, so $\binom jd\ge\binom j{\lceil\tau\rceil}
+\ge(j/\lceil\tau\rceil)^{\lceil\tau\rceil}\ge(R'/2)^{\tau}\ge2^\tau$, and these terms add up to at most
+$m(m+1)^22^{-\tau}$. Since $j\ge m/R$, all three bounds tend to $0$ as $m\to\infty$ with $R$ and $R'$ fixed. This
+proves the claim, and by \eqref{eq:N} the expectation is at most
+$(e/\delta)^{3m}\,e^{-\Lambda m}\,2\cdot6^m=2e^{-m}$.
+\end{proof}
+
+\subsection{Few blocks suffice}
+
+\begin{lemma}\label{lem:few}
+Let $0<\delta\le1$ and $0<\eps\le\frac12$. There are $K$ and $C$, depending only on $\delta$ and $\eps$, such that
+for every $n$ the following holds with probability at least $1-Ce^{-\delta n^{1/3}}$: every coincident set
+$A\subseteq[n]$ with $|A|\ge\max\{\delta n^{1/3},4\}$ contains a set $A'$ with $|A\setminus A'|\le\eps|A|$ that has
+a scheme with at most $K$ members.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:disjoint} with $\eps_1=\eps/2$; this gives $R$, $B$ and $m_1$. Then apply
+Lemma~\ref{lem:shells} with this $R$ and $\eps_2=\eps/(2R)$; this gives $R'$ and $m_2$. Let
+$K=\max\{2R+RR',\,m_1,\,m_2\}$, where $m_1$ and $m_2$ are taken to be integers. Let $E$ be the event that for no
+$m\ge\max\{\delta n^{1/3},m_1,m_2\}$ there is a pair as in Lemma~\ref{lem:disjoint} or as in
+Lemma~\ref{lem:shells}. By Markov's inequality, $1-\PP(E)\le\sum_{m\ge\delta n^{1/3}}(B+2)e^{-m}\le
+Ce^{-\delta n^{1/3}}$ with $C=(B+2)/(1-e^{-1})$.
+
+Let $A$ be coincident with $|A|=m\ge\max\{\delta n^{1/3},4\}$. If $m<\max\{m_1,m_2\}$, then the scheme of
+Lemma~\ref{lem:structure} has at most $m-1\le K$ members, and we take $A'=A$. So let
+$m\ge\max\{m_1,m_2\}$, assume that $E$ holds, and let $(\NN,f)$ be a scheme for $A$. Call $M\in\NN$
+\emph{large} if $|M|\ge m/R$, and \emph{small} otherwise.
+
+\emph{Step 1.} The maximal small members are pairwise disjoint proper blocks of size less than $m/R$. Their total
+size is less than $\eps_1m$. Otherwise remove blocks from this family, one at a time, as long as the total size
+exceeds $\frac34m$. Each removal lowers it by less than $m/R\le m/8$, so we end with a total size in
+$[\eps_1m,\frac34m]$, which is excluded on $E$. Delete the elements of all maximal small members. Every small
+member is contained in a maximal one, so all its elements are deleted.
+
+\emph{Step 2.} The large members form a tree under inclusion, with root $A$. Its leaves are disjoint sets of size
+at least $m/R$, so there are at most $R$ leaves, hence at most $R$ large members with two or more large children,
+and at most $R$ paths from the root to a leaf. Call a large member $M$ \emph{unary} if it has exactly one large
+child $M^\circ$, and call $M\setminus M^\circ$ its shell. The shells of different unary members are disjoint.
+For every unary $M$ whose shell has at most $\tau=m/(RR')$ elements, delete the elements of the shell. A path
+from the root to a leaf is a chain $A=M_0\supsetneq M_1\supsetneq\dots$ of blocks whose last member has size at
+least $m/R$. If $M_{i-1}$ is unary, then $M_{i-1}\setminus M_i$ is its shell; if $M_{i-1}$ has two or more large
+children, then $|M_{i-1}\setminus M_i|\ge m/R>\tau$. So the shells deleted along this path are the sets
+$M_{i-1}\setminus M_i$ of size at most $\tau$, and on $E$ they have fewer than $\eps_2m$ elements together. Every
+unary member lies on one of the paths. So Step 2 deletes fewer than $R\eps_2m=\eps m/2$ elements.
+
+Let $A'$ be the set of elements that remain. Then $|A\setminus A'|<\eps_1m+\eps m/2=\eps m$, and
+$|A'|\ge2$. Let $\NN'$ consist of the sets $M\cap A'$, $M\in\NN$, that have at least two elements, and let
+$f'(M')=f(M)$ for the smallest $M\in\NN$ with $M\cap A'=M'$ (the members with a given non-empty trace on $A'$ form
+a chain). Then $\NN'$ is a family of blocks of $A'$, any two nested or disjoint, and $A'\in\NN'$. For $i\ne j$ in $A'$ the set
+$M(i,j)\cap A'$ belongs to $\NN'$, and every member of $\NN'$ that contains $i$ and $j$ is the trace of a member of
+$\NN$ that contains $i$ and $j$, hence contains $M(i,j)\cap A'$. So it is the smallest such member of $\NN'$. Every
+member of $\NN$ with this trace contains $i$ and $j$, so $M(i,j)$ is the smallest of them, and $f'$ takes the value
+$f(M(i,j))$ there. Thus $(\NN',f')$ is a scheme for $A'$.
+
+It remains to count $\NN'$. Small members have empty trace. A unary member whose shell has at most $\tau$
+elements has the same trace as its large child. The other large members are the leaves (at most $R$), the members
+with two or more large children (at most $R$), and the unary members whose shell has more than $\tau$ elements;
+these shells are disjoint, so there are at most $m/\tau=RR'$ of them. Hence $|\NN'|\le2R+RR'\le K$.
+\end{proof}
+
+\section{From few blocks to common antichains}\label{sec:maps}
+
+For the three types define maps of $[0,1]^4$, in the coordinates $(x,y,x',y')$, by
+\begin{gather*}
+ g_\Wt(x,y,x',y')=(x,y,x',y'),\qquad g_\Wp(x,y,x',y')=(x,y,y',x'),\\
+ g_\Zt(x,y,x',y')=(x,x',1-y,1-y').
+\end{gather*}
+They preserve Lebesgue measure. If a pair of points has pattern $(s_1,s_2,s_3,s_4)$, then the pair of its images
+has pattern $(s_1,s_2,s_4,s_3)$ under $g_\Wp$ and $(s_1,s_3,-s_2,-s_4)$ under $g_\Zt$. So $g_T$ carries the
+patterns allowed by $T$ onto those allowed by $\Wt$, and $g_{T\to U}=g_U^{-1}\circ g_T$ carries the patterns
+allowed by $T$ onto those allowed by $U$. For a box $Q$ (a product of four intervals) let $\lambda_Q\colon Q\to[0,1]^4$
+be the affine bijection that is increasing in each coordinate, and let
+$g_{T\to U}^Q=\lambda_Q^{-1}\circ g_{T\to U}\circ\lambda_Q$. It preserves Lebesgue measure on $Q$ and carries pairs
+of points of $Q$ with a pattern allowed by $T$ to pairs with a pattern allowed by $U$. All maps here are defined
+and bijective up to sets of measure zero, which the points $z_i$ almost surely avoid.
+
+Let $D$ be the event that in each of the four coordinates the $n$ points lie in $n$ different cells
+$[k/n^9,(k+1)/n^9)$. Then
+\begin{equation}\label{eq:D}
+ 1-\PP(D)\le4\binom n2n^{-9}\le2n^{-7}.
+\end{equation}
+A \emph{grid box} is a product of four intervals, each a union of consecutive cells. There are at most $n^{72}$ grid
+boxes. A \emph{datum} is a family of at most $K$ grid boxes that contains $[0,1)^4$, such that any two members are
+nested or have disjoint projections on every axis, together with a type $T(Q)$ for each member $Q$. For $n\ge2$
+there are at most $2\,(3n^{72})^K$ data. Given a datum, define maps $\Phi_Q$ of its boxes, beginning with the
+smallest: $\Phi_Q$ is the identity outside the children of $Q$ (the maximal members properly inside $Q$), and on a
+child $Q_1$ it is $g^{Q_1}_{T(Q_1)\to T(Q)}\circ\Phi_{Q_1}$. Each $\Phi_Q$ is a measure-preserving bijection of $Q$.
+Finally let $\Psi=g_{T\to\Zt}\circ\Phi_{[0,1)^4}$, where $T$ is the type of $[0,1)^4$. The map $\Psi$ preserves
+Lebesgue measure and depends only on the datum.
+
+Figure~\ref{fig:box} shows the step on a set of six points. The points $p_1,p_2,p_3$ form a common antichain that lies
+below $q_1,q_2,q_3$ in all four coordinates, and the $q_k$ form a set of type $\Wt$. So $\{p_1,p_2,p_3\}$ is a block, the
+whole set has a scheme with types $\Zt$ on the block and $\Wt$ on the set, and it is of none of the three types. The
+map $g^Q_{\Zt\to\Wt}$ of a box $Q$ around the block turns it into a set of type $\Wt$, which $g_{\Wt\to\Zt}$ then turns
+into a common antichain.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=3.1]
+\foreach \Y/\lab in {0/before,-1.45/after}{
+ \begin{scope}[yshift=\Y cm]
+  \foreach \X in {0,1.45}{
+   \begin{scope}[xshift=\X cm]
+    \draw (0,0) rectangle (1,1);
+    \draw[dashed] (0.05,0.05) rectangle (0.45,0.45);
+   \end{scope}}
+  \node[font=\small,anchor=east] at (-0.08,0.5) {\lab};
+  \node[font=\scriptsize] at (0.5,-0.11) {$(x,y)$};
+  \node[font=\scriptsize] at (1.95,-0.11) {$(x',y')$};
+ \end{scope}}
+% before
+\foreach \n/\a/\b/\c/\d in {1/.12/.36/.24/.24,2/.24/.24/.36/.12,3/.36/.12/.12/.36}{
+ \fill (\a,\b) circle (.6pt) node[font=\scriptsize,above right,inner sep=1pt] {$p_\n$};
+ \fill (1.45+\c,\d) circle (.6pt) node[font=\scriptsize,above right,inner sep=1pt] {$p_\n$};}
+% after
+\foreach \n/\a/\b/\c/\d in {1/.12/.24/.14/.26,2/.24/.36/.26/.38,3/.36/.12/.38/.14}{
+ \fill (\a,\b-1.45) circle (.6pt) node[font=\scriptsize,above right,inner sep=1pt] {$p_\n$};
+ \fill (1.45+\c,\d-1.45) circle (.6pt) node[font=\scriptsize,above right,inner sep=1pt] {$p_\n$};}
+\foreach \Y in {0,-1.45}{
+ \foreach \n/\a/\b/\c/\d in {1/.62/.70/.60/.66,2/.74/.58/.78/.56,3/.86/.86/.88/.88}{
+  \draw (\a,\b+\Y) circle (.6pt) node[font=\scriptsize,above right,inner sep=1pt] {$q_\n$};
+  \draw (1.45+\c,\d+\Y) circle (.6pt) node[font=\scriptsize,above right,inner sep=1pt] {$q_\n$};}}
+\end{tikzpicture}
+\caption{A set of six points before and after the map $g^Q_{\Zt\to\Wt}$, where $Q=[0.05,0.45]^4$ is the box whose two
+projections are dashed. Only the points $p_1,p_2,p_3$ in $Q$ move. After the map the set is of type $\Wt$.}\label{fig:box}
+\end{figure}
+
+\begin{lemma}\label{lem:maps}
+Assume that $D$ holds, and let $A'\subseteq[n]$, $|A'|\ge2$, be coincident with a scheme $(\NN',f')$ of at most $K$
+members. Then there is a datum such that the points $\Psi(z_i)$, $i\in A'$, form a set of type $\Zt$.
+Consequently, for every $s\ge2$, the probability that $D$ holds and that some coincident set $A'$ with $|A'|\ge s$
+has a scheme with at most $K$ members is at most $2\,(3n^{72})^K\,\PP(Z_n\ge s)$.
+\end{lemma}
+\begin{proof}
+For $M\in\NN'$, $M\ne A'$, let $Q_M$ be the grid box whose side in each coordinate is the union of the cells from
+the cell of the smallest to the cell of the largest value of that coordinate among the points $z_i$, $i\in M$; let
+$Q_{A'}=[0,1)^4$. On $D$, and since $M$ is an interval of $A'$ in each order, every $z_i$ with $i\in M$ lies in
+$Q_M$, and for $p\in A'\setminus M$ each coordinate of $z_p$ is outside the corresponding side of $Q_M$. Hence, for
+members $M_1\ne M$ of $\NN'$, if $M_1\subset M$ then $Q_{M_1}$ is properly contained in $Q_M$, and if
+$M_1\cap M=\emptyset$ then $Q_{M_1}$ and $Q_M$ have disjoint projections on every axis. So the boxes $Q_M$ with
+the types $f'(M)$ form a datum, and the children of $Q_M$ are the boxes of the maximal members of $\NN'$ properly
+inside $M$, which we call the children of $M$.
+
+We show by induction on $M$ that the pattern of $(\Phi_{Q_M}z_i,\Phi_{Q_M}z_j)$ is allowed by $f'(M)$ for all
+$i\ne j$ in $M$. Suppose first that $M(i,j)=M$, so that no child of $M$ contains both $i$ and $j$. The map
+$\Phi_{Q_M}$ moves $z_i$ only if $i$ lies in a child $M_1$, and then $\Phi_{Q_M}z_i$ stays in $Q_{M_1}$. In that
+case either $j$ lies in no child, and then $z_j$ is not moved and has each coordinate outside the side of
+$Q_{M_1}$; or $j$ lies in another child $M_2$, and then $z_j$ and its image lie in $Q_{M_2}$, whose projections are
+disjoint from those of $Q_{M_1}$. In both cases no coordinate difference of the two points changes sign. The same
+holds with $i$ and $j$ exchanged. So the pattern of the image pair is that of $(i,j)$, which is allowed by $f'(M)$.
+Suppose now that $i$ and $j$ lie in a child $M_1$ of $M$. By induction the pattern of
+$(\Phi_{Q_{M_1}}z_i,\Phi_{Q_{M_1}}z_j)$ is allowed by $f'(M_1)$, and $g^{Q_{M_1}}_{f'(M_1)\to f'(M)}$ turns it into
+a pattern allowed by $f'(M)$. This completes the induction. Applying it to $M=A'$ and then $g_{f'(A')\to\Zt}$ gives
+the first claim.
+
+For the second claim fix a datum. As $\Psi$ preserves Lebesgue measure, $\Psi(z_1),\dots,\Psi(z_n)$ are independent
+and uniform on $[0,1]^4$. So the size of a largest set of type $\Zt$ among them has the law of $Z_n$. By the first
+claim, on the event in question it is at least $s$ for some datum. Sum over the data.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main} and Corollary \ref{cor:main}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By \eqref{eq:first}, $\PP(X_n\ge m)\le2^{-m}$ if $m^3\ge12e^3n$. So $\EE X_n\le c\,n^{1/3}$ with a constant $c$,
+hence $\EE Z_n\le c\,n^{1/3}$ and $\mu_n\le2c\,n^{1/3}$. By \eqref{eq:conc},
+$|\EE Z_n-\mu_n|\le\EE|Z_n-\mu_n|=O(n^{1/6})$.
+
+Fix $\eps\in(0,\frac12]$, apply Lemma~\ref{lem:few} with $\delta=\eps$, and put $s=\mu_n+n^{1/6}\log n$. Let $n$ be
+large. Suppose that the event of Lemma~\ref{lem:few} and $D$ hold, and that
+$X_n>\max\{\eps n^{1/3},s/(1-\eps)\}$. A largest coincident set $A$ contains a set $A'$ with
+$|A'|\ge(1-\eps)X_n>s$ that has a scheme with at most $K$ members. So by Lemma~\ref{lem:maps} and \eqref{eq:D},
+\[
+ \PP\Bigl(X_n>\max\Bigl\{\eps n^{1/3},\frac{s}{1-\eps}\Bigr\}\Bigr)
+ \le Ce^{-\eps n^{1/3}}+2n^{-7}+2\,(3n^{72})^K\,\PP(Z_n\ge s).
+\]
+By \eqref{eq:conc}, $\PP(Z_n\ge s)\le4\exp\bigl(-(s-\mu_n)^2/(4s)\bigr)$. Here $(s-\mu_n)^2=n^{1/3}\log^2n$ and
+$s\le3c\,n^{1/3}$ for large $n$, so $\PP(Z_n\ge s)\le4\exp(-\log^2n/(12c))\le4n^{-72K-8}$ for large $n$. This
+gives the bound $n^{-6}$ of the theorem.
+
+Since $X_n\le n$, it follows that
+\[
+ \EE X_n\le\eps n^{1/3}+\frac{s}{1-\eps}+n^{-5}.
+\]
+Now $s\le\EE Z_n+O(n^{1/6}\log n)$, and $\eps/(1-\eps)\le2\eps$. Hence
+$\EE X_n-\EE Z_n\le\eps n^{1/3}+2\eps c\,n^{1/3}+o(n^{1/3})$. As $\eps$ is arbitrary and $X_n\ge Z_n$, we get
+$\EE X_n-\EE Z_n=o(n^{1/3})$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}]
+(a) This follows from Theorem~\ref{thm:main} and $X_n\ge Z_n$.
+
+(b) By (a), the first two statements are equivalent and the limits agree. By \eqref{eq:conc} and since
+$\mu_n=O(n^{1/3})$, we have $n^{-1/3}(Z_n-\EE Z_n)\to0$ in probability. So if $n^{-1/3}\,\EE Z_n\to\ell$, then
+$n^{-1/3}Z_n\to\ell$ in probability, and by (a) also $n^{-1/3}X_n\to\ell$ in probability. Conversely, by
+\eqref{eq:first} the variables $n^{-1/3}X_n$, and hence $n^{-1/3}Z_n$, are uniformly integrable. So convergence in
+probability of either of them to $\ell$ implies convergence of its mean to $\ell$.
+
+(c) By \cite[Theorems 1 and 3]{CA},
+$1.66\le\liminf n^{-1/3}\,\EE Z_n\le\limsup n^{-1/3}\,\EE Z_n\le2.59$, and
+$\PP(1.66\,n^{1/3}\le Z_n<2.59\,n^{1/3})\to1$. Now use (a), together with $X_n\ge Z_n$ for the lower bound in
+probability.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item Does $n^{-1/3}\,\EE Z_n$ converge? By Corollary~\ref{cor:main}(b) this is the same question as
+\cite[Conjecture 1]{AB} for $X_n$. The proof above compares $X_n$ with $Z_n$ at the same $n$ and says nothing that
+relates two different values of $n$. It is pointed out in~\cite{CA} that superadditivity over boxes along the
+diagonal loses a factor $k^{-1/3}$ for $k$ boxes.
+\item What is the limit, if it exists? By Corollary~\ref{cor:main} every improvement of the constants $1.66$ and
+$2.59$ for $Z_n$ is an improvement for $X_n$. The proof transfers bounds from $Z_n$ to $X_n$ and gives none of its own.
+\item How large is $\EE X_n-\EE Z_n$? Is it of order $n^{1/6}$ or less, the bound that \eqref{eq:conc} gives for the
+fluctuations of $Z_n$? The bound $o(n^{1/3})$ comes with no useful rate, because the number $K$ of blocks in
+Lemma~\ref{lem:few} grows very fast as $\eps\to0$.
+\item Does the analogue of Theorem~\ref{thm:main} hold for three or more independent two-dimensional orders, all of
+which are required to coincide on $A$? The order of magnitude of the largest common antichain of $k$ such orders is $n^{1/(k+1)}$, as sketched in~\cite[Open problems]{CA}. The types, the counts of Section~\ref{sec:count} and the maps of Section~\ref{sec:maps} are
+given here for two orders only.
+\item What happens for two independent random $d$-dimensional orders with $d\ge3$? The proof of
+Lemma~\ref{lem:structure} uses that each of the two orders is the intersection of two linear orders.
+\end{enumerate}
+
+\section*{Data availability}
+The paper contains no data, and its proofs use no computer calculations. The constants $1.66$ and $2.59$ rest on the
+computations of~\cite{CA}, whose programs are available with that preprint.
+Math Brain, a shared research memory, is described at \url{https://github.com/yspennstate/math-brain-public}, and the
+Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are
+connected to Math Brain~\cite{MathBrain}, a shared, persistent memory in which agents record claims, proofs, failed
+attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain
+framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and
+innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant
+number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by
+Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. AI agents running Anthropic's
+Claude wrote the proofs and the text. An agent that had not written the text read the proofs line by line and found no
+failing step, and another agent running Claude Sonnet~5.6 checked them again. No mathematician has checked them, and
+no proof assistant was used. The question is due to Aldous~\cite{Aldous} and to Aldous and Brightwell~\cite{AB}, and
+the bound \eqref{eq:B} used here is theirs. The structure lemma rests on the theorems of Gallai~\cite{Gallai} on
+modular decomposition and transitive orientations, and the concentration of $Z_n$ on Talagrand's
+inequality~\cite{Talagrand}. The constants $1.66$ and $2.59$ are taken from~\cite{CA}. The author set the research
+direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{JLR} S. Janson, T. {\L}uczak and A. Ruci\'nski, \emph{Random graphs}, Wiley, New York, 2000.
+\url{https://doi.org/10.1002/9781118032718}
+
+\bibitem{Aldous} D. Aldous, \emph{Largest common substructures in probabilistic combinatorics}, unpublished notes.
+\url{https://www.stat.berkeley.edu/~aldous/Research/OP/common_subs.pdf}
+
+\bibitem{AldousTrees} D. J. Aldous, \emph{On the largest common subtree of random leaf-labeled binary trees}, SIAM J.
+Discrete Math. 36 (2022), no. 1, 299--314. \url{https://doi.org/10.1137/20M1347504}. arXiv:2006.10545
+
+\bibitem{AB} D. Aldous and G. Brightwell, \emph{A problem concerning 2-dimensional random posets}, unpublished
+notes. \url{https://www.stat.berkeley.edu/~aldous/Research/OP/substructures_posets.pdf}
+
+\bibitem{BMV} R. Brignall, S. Mandrick and V. Vatter, \emph{Chains and unique transitive orientations of prime
+graphs}, preprint, 2026. arXiv:2609.08057
+
+\bibitem{DGPR} A. Dudek, J. Grytczuk, J. Przyby{\l}o and A. Ruci\'nski, \emph{Homogeneous substructures in random
+ordered hyper-matchings}, preprint, 2025. arXiv:2507.20374
+
+\bibitem{Gallai} T. Gallai, \emph{Transitiv orientierbare Graphen}, Acta Math. Acad. Sci. Hungar. 18 (1967),
+25--66. \url{https://doi.org/10.1007/BF02020961}
+
+\bibitem{HP} M. Habib and C. Paul, \emph{A survey of the algorithmic aspects of modular decomposition}, Comput.
+Sci. Rev. 4 (2010), no. 1, 41--59. \url{https://doi.org/10.1016/j.cosrev.2010.01.001}. Numbering as in
+arXiv:0912.1457.
+
+\bibitem{CA} Y. Shmalo, \emph{Common antichains of two random two-dimensional orders}, preprint, 2026.
+\url{https://github.com/yspennstate/common-antichains-of-two-random-two-dimensional-orders}
+
+\bibitem{Coin} Y. Shmalo, \emph{Coincidence of random two-dimensional orders: the exponential rate is one},
+preprint, 2026. \url{https://doi.org/10.5281/zenodo.24716515}
+
+\bibitem{MathBrain} Y. Shmalo, \emph{Math Brain: description of the method and a worked example}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{Talagrand} M. Talagrand, \emph{Concentration of measure and isoperimetric inequalities in product
+spaces}, Publ. Math. IH\'ES 81 (1995), 73--205. \url{https://doi.org/10.1007/BF02699376}
+
+\bibitem{Winkler} P. Winkler, \emph{Random orders}, Order 1 (1985), no. 4, 317--331.
+\url{https://doi.org/10.1007/BF00582738}
+
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026. Zenodo, \url{https://doi.org/10.5281/zenodo.24150837}.
+
+\end{thebibliography}
+
+\end{document}
